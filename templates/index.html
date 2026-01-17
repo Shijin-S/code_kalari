@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Robot Control</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Warehouse Robot Controller</h1>
+            <p>Select Start and Destination points on the grid to plan the robot's path.</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <div class="status-panel">
+                    <div class="status-item">
+                        <span class="label">Status:</span>
+                        <span id="system-status" class="value ready">Ready</span>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item"><div class="cell obstacle"></div>Obstacle</div>
+                    <div class="legend-item"><div class="cell start"></div>Start</div>
+                    <div class="legend-item"><div class="cell end"></div>Destination</div>
+                    <div class="legend-item"><div class="cell path"></div>Path</div>
+                </div>
+
+                <div class="actions">
+                    <button id="plan-btn" class="btn primary">Plan Path</button>
+                    <button id="reset-btn" class="btn secondary">Reset Selection</button>
+                </div>
+            </div>
+
+            <div class="grid-container">
+                <div id="grid" class="grid"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
